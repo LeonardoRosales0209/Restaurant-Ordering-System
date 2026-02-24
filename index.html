@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos BiteBridge</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Menú BiteBridge </h1>
+        </header>
+
+        <main>
+            <!-- Category Filter Section -->
+            <section id="filter-section">
+                <h2>Categorías</h2>
+                <div id="category-buttons">
+                    <!-- Category buttons will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Menu Section -->
+            <section id="menu-section">
+                <h2>Menú del Día</h2>
+                <div id="menu-items">
+                    <!-- Menu items will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <section id="cart-section">
+                <h2>Tu Pedido</h2>
+                <div id="error-container"></div>
+                <div id="cart-items">
+                    <!-- Cart items will be inserted here by JavaScript -->
+                </div>
+                <div id="cart-total">
+                    Total: $<span id="total-amount">0.00</span>
+                </div>
+                <button id="order-button" disabled>Realizar Pedido</button>
+                <button id="history-button">Rastrear Pedido</button>
+            </section>
+
+            <!-- Order Status Section -->
+            <section id="status-section" class="hidden">
+                <h2>Estado del Pedido</h2>
+                <div id="order-status">
+                    <!-- Order status will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Order History Section -->
+            <section id="order-history" style="display: none;">
+                <h2>Pedidos Anteriores</h2>
+                <div id="order-history-content">
+                    <!-- Order history will be inserted here by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data/menu-data.js"></script>
+    <script src="js/modules/errors.js"></script>
+    <script src="js/modules/menu.js"></script>
+    <script src="js/modules/cart.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
