@@ -22,4 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Display initial menu (all items) and set "All" button active
     filterByCategory('all');
+
+    updateCartDisplay();
 });

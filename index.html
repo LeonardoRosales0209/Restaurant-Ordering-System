@@ -33,10 +33,10 @@
 
             <!-- Cart Section -->
             <section id="cart-section">
-                <h2>Tu Pedido</h2>
-                <div id="error-container"></div>
+                <h2 id="cart-heading">Tu Pedido</h2>
                 <div id="cart-items">
                     <!-- Cart items will be inserted here by JavaScript -->
+                    <p>Tu carrito está vacío.</p>
                 </div>
                 <div id="cart-total">
                     Total: $<span id="total-amount">0.00</span>
@@ -44,6 +44,10 @@
                 <button id="order-button" disabled>Realizar Pedido</button>
                 <button id="history-button">Rastrear Pedido</button>
             </section>
+            
+            <div id="error-container" class="error-container" aria-live="assertive">
+                <!-- Error messages will be displayed here -->
+            </div>
 
             <!-- Order Status Section -->
             <section id="status-section" class="hidden">

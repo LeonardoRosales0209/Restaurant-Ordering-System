@@ -2,9 +2,9 @@
 
 // Placeholder for addToCart - will be implemented in a later lab
 // You can define this now to avoid 'not defined' errors from onclick attributes
-function addToCart(itemId) {
-    console.log(`Item ${itemId} add to cart clicked (functionality to be implemented).`);
-}
+// function addToCart(itemId) {
+//     console.log(`Item ${itemId} add to cart clicked (functionality to be implemented).`);
+// }
 
 const displayMenuItems = (menuItemsToDisplay) => {
     const menu_items = document.getElementById("menu-items");
