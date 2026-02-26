@@ -5,6 +5,10 @@ class OrderError extends Error{
     }
 }
 
+/**
+* Maneja el error.
+* @param {Error} error - Error
+*/
 const handleError = error => {
     const container = document.getElementById("error-container");
     const div = document.createElement('div');

@@ -1,40 +1,60 @@
 let cart = [];
 
+/**
+* Calcula el total del pedido.
+* @returns {number} Total del pedido.
+*/
 const calculateTotal = () => {
     return cart.reduce((sum, current) => sum + (current.price * current.quantity), 0);
 }
 
+/**
+* Generar el HTML de un item agregado al carrito
+* @param {Object} cartItem - Elemento de item
+* @return {string} Texto HTML para el ítem agregado
+*/
+const createCartItemHTML = cartItem => {
+    return `<div class="cart-item>
+        <span>${cartItem.name} (x${cartItem.quantity})</span>
+        <div class="quantity-control">
+            <button class="quantity-btn" onclick="updateItemQuantity(${cartItem.id}, -1)">-</button>
+            <span class="quantity-display">${cartItem.quantity}</span>
+            <button class="quantity-btn" onclick="updateItemQuantity(${cartItem.id}, 1)">+</button>
+        </div>
+        <span>$${(cartItem.price * cartItem.quantity).toFixed(2)}</span>
+    </div>`;
+}
+
+/**
+* Actualiza carrito de compras
+*/
 const updateCartDisplay = () => {
     const total = document.getElementById("total-amount");
 
-    const cart_items = document.getElementById("cart-items");
-    cart_items.innerHTML = '';
+    const cartItems = document.getElementById("cart-items");
+    cartItems.innerHTML = '';
 
     if(cart.length === 0){
-        cart_items.innerHTML = `<p>Tu carrito está vacío.</p>`;
+        cartItems.innerHTML = `<p>Tu carrito está vacío.</p>`;
     }
     else{
         cart.forEach(c => {
-            const detailsHTML = `<div class="cart-item>
-                <span>${c.name} (x${c.quantity})</span>
-                <div class="quantity-control">
-                    <button class="quantity-btn" onclick="updateItemQuantity(${c.id}, -1)">-</button>
-                    <span class="quantity-display">${c.quantity}</span>
-                    <button class="quantity-btn" onclick="updateItemQuantity(${c.id}, 1)">+</button>
-                </div>
-                <span>$${(c.price * c.quantity).toFixed(2)}</span>
-            </div>`;
-            cart_items.innerHTML += detailsHTML;
+            const detailsHTML = createCartItemHTML(c);
+            cartItems.innerHTML += detailsHTML;
         })
 
         total.textContent = calculateTotal().toFixed(2);
     }
 }
 
+/**
+* Funcionalidad de botón "Agregar a carrito".
+* @param {number} itemId - ID del item seleccionado
+*/
 const addToCart = itemId => {
     try {
         const numberId = parseInt(itemId);
-        const menuAdded = menu.find(i => i.id === numberId);
+        const menuAdded = MENU.find(i => i.id === numberId);
 
         if(!menuAdded){
             throw new OrderError("Perdón, este menú no se pudo encontrar");
@@ -56,6 +76,11 @@ const addToCart = itemId => {
     }
 }
 
+/**
+* Actualizar la cantidad de un item del carrito
+* @param {number} itemId - ID del item seleccionado
+* @param {number} change - Aumento o disminución del item
+*/
 const updateItemQuantity = (itemId, change) => {
     try {
         const numberId = parseInt(itemId);

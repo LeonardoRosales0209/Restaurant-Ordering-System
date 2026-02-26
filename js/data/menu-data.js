@@ -1,4 +1,4 @@
-const menu = [
+const MENU = [
     { id: 1, name: 'Burger', price: 8.99, category: 'Mains' },
     { id: 2, name: 'Pizza', price: 10.99, category: 'Mains' },
     { id: 3, name: 'Salad', price: 6.99, category: 'Sides' },
@@ -11,6 +11,6 @@ const menu = [
 // const uniqueProductTypes = [...new Set(productList.map(product => product.type))];
 // console.log(uniqueProductTypes); // Output: ['Electronics', 'Books']
 
-const categories = menu.map(m => m.category);
-const uniqueCat = [... new Set(categories.map(c => c))] //Se usa [... ] para volverlo Array, si no se queda como Set
+const CATEGORIES = MENU.map(m => m.category);
+const UNIQUE_CATEGORIE = [... new Set(CATEGORIES.map(c => c))] //Se usa [... ] para volverlo Array, si no se queda como Set
 
